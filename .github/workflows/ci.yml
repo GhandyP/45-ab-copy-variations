@@ -1,0 +1,40 @@
+name: Go checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GOOGLE_API_KEY: ""
+      GOTOOLCHAIN: auto
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+      - name: Verify formatting
+        run: test -z "$(gofmt -l cmd internal)"
+      - name: Download and verify dependencies
+        run: |
+          go mod download
+          go mod verify
+      - name: Test offline
+        run: go test -race ./...
+      - name: Analyze
+        run: go vet ./...
+      - name: Build
+        run: go build -o bin/copyvariants ./cmd/copyvariants
+      - name: Exercise offline CLI
+        run: |
+          bin/copyvariants --help
+          bin/copyvariants validate --brief examples/brief.json
+          bin/copyvariants demo > bin/demo.json
+          diff -u examples/result.json bin/demo.json
