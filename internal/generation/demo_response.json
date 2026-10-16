@@ -1,0 +1,19 @@
+{
+  "variants": [
+    {
+      "id": "v1",
+      "copy": "Tu próxima lección de Go te espera",
+      "hypothesis": "Una invitación concreta podría aumentar la tasa de apertura frente al control."
+    },
+    {
+      "id": "v2",
+      "copy": "Retomá Go con un nuevo desafío",
+      "hypothesis": "Enfatizar la práctica podría motivar a quienes buscan aprender haciendo."
+    },
+    {
+      "id": "v3",
+      "copy": "¿Qué vas a crear en tu próxima lección de Go?",
+      "hypothesis": "Una pregunta orientada a crear podría despertar curiosidad frente al control."
+    }
+  ]
+}
