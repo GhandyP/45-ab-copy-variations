@@ -54,7 +54,7 @@ go run ./cmd/copyvariants generate --brief examples/brief.json --timeout 30s
 
 The program does **not** load `.env` automatically. Environment configuration is documented here rather than in an environment example file. Model access, quota, pricing and availability depend on your Google account. Override `ADK_MODEL` if necessary.
 
-Real generation sends the brief to Gemini and may incur charges. Avoid sensitive or unauthorized campaign data. A provider failure is reported as an error, never replaced with demo output. There are no automatic retries.
+Real generation sends the brief to Gemini and may incur charges. Avoid sensitive or unauthorized campaign data. A provider failure is reported as an error, never replaced with demo output. The application adds no retry loops around generation or agent model invocations. The adapter's offline HTTP 503 test observes one request, but does not establish retry behavior for every lower-level network failure; see [ADK adapter details](docs/adk.md).
 
 ## Command reference
 
@@ -102,6 +102,7 @@ There are no unnecessary tools or multiagent workflows. See [architecture](docs/
 go test ./...
 go test -race ./...
 go vet ./...
+mkdir -p bin
 go build -o bin/copyvariants ./cmd/copyvariants
 bin/copyvariants --help
 ```

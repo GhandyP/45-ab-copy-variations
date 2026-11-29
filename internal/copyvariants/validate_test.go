@@ -93,11 +93,11 @@ func TestValidateDraft(t *testing.T) {
 	baseBrief := validBrief()
 	baseDraft := validDraft()
 	cases := []struct {
-		name       string
+		name        string
 		mutateBrief func(*Brief)
 		mutateDraft func(*Draft)
-		wantErr    error
-		field      string
+		wantErr     error
+		field       string
 	}{
 		{name: "valid", mutateBrief: func(*Brief) {}, mutateDraft: func(*Draft) {}},
 		{name: "valid upper variant count boundary", mutateBrief: func(b *Brief) { b.VariantCount = 5 }, mutateDraft: func(d *Draft) {
@@ -108,7 +108,9 @@ func TestValidateDraft(t *testing.T) {
 			)
 		}},
 		{name: "too few variants", mutateBrief: func(*Brief) {}, mutateDraft: func(d *Draft) { d.Variants = d.Variants[:1] }, wantErr: ErrInvalidResponse, field: "variants"},
-		{name: "too many variants", mutateBrief: func(b *Brief) { b.VariantCount = 2 }, mutateDraft: func(d *Draft) { d.Variants = append(d.Variants, Variant{ID: "v3", Copy: "A third copy", Hypothesis: "A third idea."}) }, wantErr: ErrInvalidResponse, field: "variants"},
+		{name: "too many variants", mutateBrief: func(b *Brief) { b.VariantCount = 2 }, mutateDraft: func(d *Draft) {
+			d.Variants = append(d.Variants, Variant{ID: "v3", Copy: "A third copy", Hypothesis: "A third idea."})
+		}, wantErr: ErrInvalidResponse, field: "variants"},
 		{name: "blank ID", mutateBrief: func(*Brief) {}, mutateDraft: func(d *Draft) { d.Variants[0].ID = " \t " }, wantErr: ErrInvalidResponse, field: "id"},
 		{name: "duplicate ID", mutateBrief: func(*Brief) {}, mutateDraft: func(d *Draft) { d.Variants[1].ID = d.Variants[0].ID }, wantErr: ErrInvalidResponse, field: "id"},
 		{name: "blank copy", mutateBrief: func(*Brief) {}, mutateDraft: func(d *Draft) { d.Variants[0].Copy = " \n " }, wantErr: ErrInvalidResponse, field: "copy"},

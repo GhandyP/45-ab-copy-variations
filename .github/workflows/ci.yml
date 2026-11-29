@@ -31,7 +31,9 @@ jobs:
       - name: Analyze
         run: go vet ./...
       - name: Build
-        run: go build -o bin/copyvariants ./cmd/copyvariants
+        run: |
+          mkdir -p bin
+          go build -o bin/copyvariants ./cmd/copyvariants
       - name: Exercise offline CLI
         run: |
           bin/copyvariants --help
