@@ -45,7 +45,7 @@ An ADK session lasts for one generation. Nothing is stored between runs. The dem
 
 ## Failure behavior
 
-Input errors stop before creating a generator. Model errors, invalid responses, cancellation and timeout produce no JSON result. Provider errors and raw model responses are not printed because they may contain secrets or campaign content. No automatic retries are made.
+Input errors stop before creating a generator. Model errors, invalid responses, cancellation and timeout produce no JSON result. Provider errors and raw model responses are not printed because they may contain secrets or campaign content. The application adds no retry loops around generation or agent model invocations. The offline HTTP 503 test observes one request through the pinned GenAI client; it does not establish retry behavior for every lower-level network failure (see [ADK adapter details](adk.md)).
 
 The CLI buffers JSON before writing. A failed output device can still receive a partial physical write: the no-partial-result guarantee concerns generation/validation failures, not an operating-system I/O failure.
 
