@@ -1,2 +1,12 @@
 # Local agent metadata contains machine-specific paths and generated cache.
 .atl/
+
+# Local secrets.
+.env
+.env.*
+
+# Local build and test artifacts.
+/bin/
+/copyvariants
+/coverage.out
+/.work/

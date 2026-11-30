@@ -1,0 +1,7 @@
+{
+  "variants": [
+    {"id": "v1", "copy": "Try another lesson", "hypothesis": "A direct invitation might improve opens."},
+    {"id": "v2", "copy": "  TRY   another lesson  ", "hypothesis": "A question might improve opens."},
+    {"id": "v3", "copy": "Your next Go challenge awaits", "hypothesis": "A challenge might improve opens."}
+  ]
+}
