@@ -1,0 +1,14 @@
+{
+  "channel": "email_subject",
+  "locale": "es-AR",
+  "audience": "Personas que comenzaron un curso de Go",
+  "objective": "Invitar a retomar la siguiente lección",
+  "control": "Continuá tu curso de Go",
+  "success_metric": "email_open_rate",
+  "variant_count": 3,
+  "max_characters": 60,
+  "brand_rules": {
+    "tone": "Claro y cercano",
+    "forbidden_terms": ["garantizado", "última oportunidad"]
+  }
+}
